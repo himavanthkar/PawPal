@@ -1,0 +1,55 @@
+classDiagram
+    class Task {
+        +str description
+        +str time
+        +str pet_name
+        +Frequency frequency
+        +bool completed
+        +str date
+        +mark_complete() Task
+        -_create_next_occurrence(days) Task
+    }
+
+    class Pet {
+        +str name
+        +str species
+        +str breed
+        +int age
+        +list~Task~ tasks
+        +add_task(task)
+        +remove_task(description) bool
+        +get_pending_tasks() list~Task~
+        +get_completed_tasks() list~Task~
+    }
+
+    class Owner {
+        +str name
+        +list~Pet~ pets
+        +add_pet(pet)
+        +remove_pet(pet_name) bool
+        +get_pet(pet_name) Pet
+        +get_all_tasks() list~Task~
+    }
+
+    class Scheduler {
+        +Owner owner
+        +get_todays_schedule(date) list~Task~
+        +sort_by_time(tasks) list~Task~
+        +filter_by_pet(pet_name) list~Task~
+        +filter_by_status(completed) list~Task~
+        +detect_conflicts(date) list~str~
+        +mark_task_complete(pet_name, desc) Task
+        +get_summary(date) dict
+    }
+
+    class Frequency {
+        &lt;&lt;enumeration&gt;&gt;
+        ONCE
+        DAILY
+        WEEKLY
+    }
+
+    Owner "1" --> "*" Pet : has
+    Pet "1" --> "*" Task : has
+    Task --> Frequency : uses
+    Scheduler --> Owner : references
